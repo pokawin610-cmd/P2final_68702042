@@ -27,18 +27,19 @@
           <li class="nav-item">
             <router-link class="nav-link" to="/contact">Contact</router-link>
           </li>
+          
             <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Register
+            Product
           </a>
           <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="#">Register</a></li>
-            <li><a class="dropdown-item" href="#">Login</a></li>
-            <li><a class="dropdown-item" href="#">Logout</a></li>
+            <li><a class="dropdown-item" href="/product">Product</a></li>
+            <li><a class="dropdown-item" href="/show_product">Show Product</a></li>
+            <li><a class="dropdown-item" href="/assets">assets</a></li>
           </ul>
         </li>
 
-         <li class="nav-item dropdown"></li>
+         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
             Employee
           </a>
@@ -47,7 +48,8 @@
             <li><a class="dropdown-item" href="/employee_crud">employee_crud</a></li>
             <li><a class="dropdown-item" href="/contact_crud">contact_crud</a></li>
             </ul>
-            
+          </li>
+
            <li class="nav-item">
             <router-link class="nav-link" to="/about">About</router-link>
           </li>
