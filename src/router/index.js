@@ -50,7 +50,8 @@ const routes = [
   {
     path: '/employee_crud',
     name: 'employee_crud',
-    component: () => import(/* webpackChunkName: "about" */ '../views/Employee_crud.vue')
+    component: () => import(/* webpackChunkName: "about" */ '../views/Employee_crud.vue'),
+    meta: { requiresAuth: true }
   },
   {
     path: '/contact_crud',
@@ -60,7 +61,8 @@ const routes = [
   {
     path: '/product',
     name: 'product',
-    component: () => import(/* webpackChunkName: "about" */ '../views/Product.vue')
+    component: () => import(/* webpackChunkName: "about" */ '../views/Product.vue'),
+    meta: { requiresAuth: true }
   },
   {
     path: '/show_product',
@@ -70,7 +72,13 @@ const routes = [
   {
     path: '/assets',
     name: 'assets',
-    component: () => import(/* webpackChunkName: "about" */ '../views/Asset.vue')
+    component: () => import(/* webpackChunkName: "about" */ '../views/Asset.vue'),
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/login',
+    name: 'login',
+    component: () => import(/* webpackChunkName: "about" */ '../views/Login.vue')
   }
   
 ]
@@ -78,6 +86,28 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(process.env.BASE_URL),
   routes
+})
+
+// ตรวจสอบสิทธิ์ก่อนเปลี่ยนหน้า
+router.beforeEach((to, from, next) => {
+
+  // ตรวจสอบสถานะ Login จาก localStorage
+  const isLoggedIn = localStorage.getItem('adminLogin') === 'true'
+
+  // ถ้าหน้านั้นต้อง Login แต่ยังไม่ได้ Login
+  if (to.meta.requiresAuth && !isLoggedIn) {
+    next('/login')
+  }
+
+  // ถ้า Login แล้ว ไม่ต้องกลับไปหน้า Login
+  else if (to.path === '/login' && isLoggedIn) {
+    next('/')
+  }
+
+  // กรณีอื่น ๆ อนุญาตให้เข้าหน้าได้
+  else {
+    next()
+  }
 })
 
 export default router
