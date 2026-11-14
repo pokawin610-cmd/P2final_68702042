@@ -1,7 +1,7 @@
 <template>
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
-      <router-link class="navbar-brand fw-bold" to="/">Shabu House</router-link>
+      <router-link class="navbar-brand fw-bold" to="/">Library</router-link>
       <button
         class="navbar-toggler"
         type="button"
@@ -15,9 +15,6 @@
           <li class="nav-item">
             <router-link class="nav-link" to="/">Home</router-link>
           </li>
-          <li class="nav-item">
-            <router-link class="nav-link" to="/customer_crud">customer_crud</router-link>
-          </li>
            <li class="nav-item">
             <router-link class="nav-link" to="/customer">Customer</router-link>
           </li>
@@ -25,7 +22,13 @@
             <router-link class="nav-link" to="/employee">Employee</router-link>
           </li>
           <li class="nav-item">
-            <router-link class="nav-link" to="/contact">Contact</router-link>
+            <router-link class="nav-link" to="/book_type">Book</router-link>
+          </li>
+          <li class="nav-item">
+            <router-link class="nav-link" to="/book_type">Book Type</router-link>
+          </li>
+          <li class="nav-item">
+            <router-link class="nav-link" to="/author">Author</router-link>
           </li>
           
             <li class="nav-item dropdown">

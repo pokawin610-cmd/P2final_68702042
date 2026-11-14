@@ -13,19 +13,9 @@ const routes = [
     component: () => import(/* webpackChunkName: "about" */ '../views/AboutView.vue')
   },
   {
-    path: '/customer',
-    name: 'customer',
-    component: () => import(/* webpackChunkName: "about" */ '../views/Customer.vue')
-  },
-  {
     path: '/employee',
     name: 'employee',
     component: () => import(/* webpackChunkName: "about" */ '../views/Employee.vue')
-  },
-  {
-    path: '/add_customer',
-    name: 'add_customer',
-    component: () => import(/* webpackChunkName: "about" */ '../views/Add_Customer.vue')
   },
   {
     path: '/add_employee',
@@ -38,25 +28,10 @@ const routes = [
     component: () => import(/* webpackChunkName: "about" */ '../views/contact.vue')
   },
   {
-    path: '/add_contact',
-    name: 'add_contact',
-    component: () => import(/* webpackChunkName: "about" */ '../views/Add_Contact.vue')
-  },
-  {
-    path: '/customer_crud',
-    name: 'customer_crud',
-    component: () => import(/* webpackChunkName: "about" */ '../views/Customer_crud.vue')
-  },
-  {
     path: '/employee_crud',
     name: 'employee_crud',
     component: () => import(/* webpackChunkName: "about" */ '../views/Employee_crud.vue'),
     meta: { requiresAuth: true }
-  },
-  {
-    path: '/contact_crud',
-    name: 'contact_crud',
-    component: () => import(/* webpackChunkName: "about" */ '../views/Contact_crud.vue')
   },
   {
     path: '/product',
@@ -70,6 +45,12 @@ const routes = [
     component: () => import(/* webpackChunkName: "about" */ '../views/Show_Product.vue')
   },
   {
+    path: "/book_type",
+    name: "book_type",
+    component: () => import("../views/book_type.vue"),
+    meta: { requiresAuth: true },
+  },
+  {
     path: '/assets',
     name: 'assets',
     component: () => import(/* webpackChunkName: "about" */ '../views/Asset.vue'),
@@ -79,6 +60,11 @@ const routes = [
     path: '/login',
     name: 'login',
     component: () => import(/* webpackChunkName: "about" */ '../views/Login.vue')
+  },
+  {
+    path: '/author',
+    name: 'author',
+    component: () => import(/* webpackChunkName: "about" */ '../views/Author.vue')
   }
   
 ]
