@@ -22,13 +22,7 @@
             <router-link class="nav-link" to="/employee">Employee</router-link>
           </li>
           <li class="nav-item">
-            <router-link class="nav-link" to="/book_type">Book</router-link>
-          </li>
-          <li class="nav-item">
-            <router-link class="nav-link" to="/book_type">Book Type</router-link>
-          </li>
-          <li class="nav-item">
-            <router-link class="nav-link" to="/author">Author</router-link>
+            <router-link class="nav-link" to="customer_crud">Customer_crud</router-link>
           </li>
           
             <li class="nav-item dropdown">
