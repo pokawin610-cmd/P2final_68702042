@@ -109,7 +109,7 @@ export default {
 
                 // เรียก PHP API ด้วย Fetch API
                 const response = await fetch(
-                    "http://localhost/project_week3/php_api/login.php",
+                    "http://localhost/final_68702042/php_api/login.php",
                     {
                         method: "POST",
 

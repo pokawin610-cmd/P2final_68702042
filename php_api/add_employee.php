@@ -19,7 +19,7 @@ if (
 }
 
 try {
-    $sql = "INSERT INTO employee
+    $sql = "INSERT INTO employees
             (firstName, lastName, phone, username, password)
             VALUES
             (:firstName, :lastName, :phone, :username, :password)";

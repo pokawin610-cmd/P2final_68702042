@@ -1,7 +1,7 @@
 <template>
   <div class="container mt-4">
     <!-- หัวข้อหน้า -->
-    <h2 class="mb-3">รายชื่อพนักงาน</h2>
+    <h2 class="mb-3">Employee List</h2>
     
     <!-- ตารางแสดงข้อมูลพนักงาน -->
      <div class="text-end mb-2">
@@ -12,10 +12,11 @@
     <table class="table table-bordered table-striped">
       <thead class="table-dark">
         <tr>
-          <th>ลำดับที่</th>        <!-- index -->
+          <th>รูปภาพ</th>        <!-- index -->
           <th>รหัสลูกค้า</th>     <!-- customer_id -->
           <th>ชื่อ</th>            <!-- firstName -->
-          <th>นามสกุล</th>        <!-- lastName -->
+          <th>นามสกุล</th>     
+          <th>ที่อยู่</th>   <!-- lastName -->
           <th>เบอร์โทร</th>       <!-- phone -->
           <th>ชื่อผู้ใช้</th>      <!-- username -->
         </tr>
@@ -24,10 +25,11 @@
       <tbody>
         <!-- วนลูปข้อมูล customers -->
         <tr v-for="(item,index) in employee" :key="item.emp_id">
-          <td>{{ index + 1 }}</td>       <!-- แสดงลำดับที่ (เริ่มจาก 1) -->
+
           <td>{{ item.emp_id }}</td> <!-- รหัสลูกค้า -->
-          <td>{{ item.firstName }}</td>   <!-- ชื่อ -->
-          <td>{{ item.lastName }}</td>    <!-- นามสกุล -->
+          <td>{{ item.first_name }}</td>   <!-- ชื่อ -->
+          <td>{{ item.last_name	 }}</td>  
+          <td>{{ item.address }}</td>   <!-- นามสกุล -->
           <td>{{ item.phone }}</td>       <!-- เบอร์โทร -->
           <td>{{ item.username }}</td>    <!-- ชื่อผู้ใช้ -->
         </tr>
@@ -67,7 +69,7 @@ export default {
     const fetchdata = async () => {
       try {
         // เรียก API (PHP)
-        const response = await fetch("http://localhost/project_week3/php_api/show_employee.php");
+        const response = await fetch("http://localhost/final_68702042/php_api/show_employee.php");
 
         // ตรวจสอบว่าการเรียกสำเร็จหรือไม่
         if (!response.ok) {

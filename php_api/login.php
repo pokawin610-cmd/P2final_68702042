@@ -15,33 +15,25 @@ if (!$username || !$password) {
 }
 
 try {
-    $stmt = $conn->prepare("SELECT * FROM employee WHERE username = :username");
+    $stmt = $conn->prepare("SELECT * FROM employees WHERE username = :username");
     $stmt->bindParam(":username", $username);
     $stmt->execute();
 
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if ($user) {
-
-        // ✅ กรณีใช้ password_hash()
-        if (password_verify($password, $user['password'])) {
-
-            echo json_encode([
+    echo json_encode([
                 "success" => true,
                 "message" => "Login สำเร็จ",
                 "user" => [
                     "id" => $user['emp_id'],
-                    "name" => $user['firstName'] . " " . $user['lastName'],
+                    "name" => $user['first_name	'] . " " . $user['last_name'],
                     "username" => $user['username']
                 ]
             ]);
 
-        } else {
-            echo json_encode([
-                "success" => false,
-                "message" => "รหัสผ่านไม่ถูกต้อง"
-            ]);
-        }
+        // ✅ กรณีใช้ password_hash()
+        
 
         /*
         ❗ ถ้ายังใช้ plain text (ไม่แนะนำ)

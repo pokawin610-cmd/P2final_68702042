@@ -1,7 +1,7 @@
 <template>
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
-      <router-link class="navbar-brand fw-bold" to="/">Library</router-link>
+      <router-link class="navbar-brand fw-bold" to="/">68702042</router-link>
       <button
         class="navbar-toggler"
         type="button"
@@ -16,13 +16,7 @@
             <router-link class="nav-link" to="/">Home</router-link>
           </li>
            <li class="nav-item">
-            <router-link class="nav-link" to="/customer">Customer</router-link>
-          </li>
-           <li class="nav-item">
-            <router-link class="nav-link" to="/employee">Employee</router-link>
-          </li>
-          <li class="nav-item">
-            <router-link class="nav-link" to="customer_crud">Customer_crud</router-link>
+            <router-link class="nav-link" to="/employee_crud">Employee</router-link>
           </li>
           
             <li class="nav-item dropdown">
@@ -30,9 +24,8 @@
             Product
           </a>
           <ul class="dropdown-menu">
-            <li v-if="isLoggedIn"><a class="dropdown-item" href="/product">Product</a></li>
+            <li><a class="dropdown-item" href="/product">Product</a></li>
             <li><a class="dropdown-item" href="/show_product">Show Product</a></li>
-            <li v-if="isLoggedIn"><a class="dropdown-item" href="/assets">assets</a></li>
           </ul>
         </li>
 
@@ -42,7 +35,7 @@
           </a>
           <ul class="dropdown-menu">
             <li><a class="dropdown-item" href="/employee">employee</a></li>
-            <li v-if="isLoggedIn"><a class="dropdown-item" href="/employee_crud">employee_crud</a></li>
+            <li><a class="dropdown-item" href="/show_employee">show employee</a></li>
             <li v-if="isLoggedIn"><a class="dropdown-item" href="/contact_crud">contact_crud</a></li>
             </ul>
           </li>
@@ -54,7 +47,6 @@
           <ul class="dropdown-menu">
             <li><a class="dropdown-item" href="/#">Register</a></li>
             <li><a class="dropdown-item" href="/login">login</a></li>
-            <li><a class="dropdown-item" href="/#">contact_crud</a></li>
             </ul>
           </li>
 

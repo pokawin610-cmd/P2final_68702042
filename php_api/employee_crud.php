@@ -7,7 +7,7 @@ try {
 
     // ✅ ดึงข้อมูลลูกค้าทั้งหมด
     if ($method === "GET") {
-        $stmt = $conn->prepare("SELECT * FROM employee ORDER BY emp_id DESC");
+        $stmt = $conn->prepare("SELECT * FROM employees ORDER BY emp_id DESC");
         $stmt->execute();
         $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
         echo json_encode(["success" => true, "data" => $result]);
@@ -25,7 +25,7 @@ try {
         }
 
         // ตรวจสอบค่าว่าง
-        if (empty($data["firstName"]) || empty($data["lastName"]) || empty($data["phone"]) || empty($data["username"]) || empty($data["password"])) {
+        if (empty($data["first_name"]) || empty($data["last_name"]) || empty($data["address"]) || empty($data["phone"]) || empty($data["image"]) || empty($data["username"]) || empty($data["password"])) {
             echo json_encode(["success" => false, "message" => "กรุณากรอกข้อมูลให้ครบ"]);
             exit;
         }
@@ -34,12 +34,14 @@ try {
         $password_hash = password_hash($data["password"], PASSWORD_BCRYPT);
 
         // เพิ่มข้อมูลลูกค้า
-        $stmt = $conn->prepare("INSERT INTO employee (firstName, lastName, phone, username, password)
-                                VALUES (:firstName, :lastName, :phone, :username, :password)");
+        $stmt = $conn->prepare("INSERT INTO employees (first_name, last_name, address, phone, image, username, password)
+                                VALUES (:first_name, :last_name, :address, :phone, :image, :username, :password)");
 
-        $stmt->bindParam(":firstName", $data["firstName"]);
-        $stmt->bindParam(":lastName", $data["lastName"]);
+        $stmt->bindParam(":first_name", $data["first_name"]);
+        $stmt->bindParam(":last_name", $data["last_name"]);
+        $stmt->bindParam(":address", $data["address"]);
         $stmt->bindParam(":phone", $data["phone"]);
+        $stmt->bindParam(":image", $data["image"]);
         $stmt->bindParam(":username", $data["username"]);
         $stmt->bindParam(":password", $password_hash);
 
@@ -63,25 +65,28 @@ try {
 
         if (!empty($data["password"])) {
             $password_hash = password_hash($data["password"], PASSWORD_BCRYPT);
-            $sql = "UPDATE employee
-                    SET firstName = :firstName, 
-                        lastName = :lastName, 
+            $sql = "UPDATE employees
+                    SET first_name = :first_name, 
+                        last_name = :last_name, 
+                        address = :address, 
                         phone = :phone, 
                         username = :username,
                         password = :password
                     WHERE emp_id = :id";
         } else {
-            $sql = "UPDATE employee 
-                    SET firstName = :firstName, 
-                        lastName = :lastName, 
+            $sql = "UPDATE employees 
+                    SET first_name = :first_name, 
+                        last_name = :last_name, 
+                        address = :address,
                         phone = :phone, 
                         username = :username
                     WHERE emp_id = :id";
         }
 
         $stmt = $conn->prepare($sql);
-        $stmt->bindParam(":firstName", $data["firstName"]);
-        $stmt->bindParam(":lastName", $data["lastName"]);
+        $stmt->bindParam(":first_name", $data["first_name"]);
+        $stmt->bindParam(":last_name", $data["last_name"]);
+        $stmt->bindParam(":address", $data["address"]);
         $stmt->bindParam(":phone", $data["phone"]);
         $stmt->bindParam(":username", $data["username"]);
         if (!empty($data["password"])) {
@@ -105,7 +110,7 @@ try {
             exit;
         }
 
-        $stmt = $conn->prepare("DELETE FROM employee WHERE emp_id = :id");
+        $stmt = $conn->prepare("DELETE FROM employees WHERE emp_id = :id");
         $stmt->bindParam(":id", $data["emp_id"], PDO::PARAM_INT);
 
         if ($stmt->execute()) {

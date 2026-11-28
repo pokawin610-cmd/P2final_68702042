@@ -11,9 +11,10 @@
     <table class="table table-bordered table-striped">
       <thead class="table-primary">
         <tr>
-          <th>ID</th>
+          <th>รหัส</th>
           <th>ชื่อ</th>
           <th>นามสกุล</th>
+          <th>ที่อยู๋</th>
           <th>เบอร์โทร</th>
           <th>ชื่อผู้ใช้</th>
           <th>แก้ไข/ลบ</th>
@@ -22,8 +23,9 @@
       <tbody>
         <tr v-for="item in employees" :key="item.emp_id">
           <td>{{ item.emp_id }}</td>
-          <td>{{ item.firstName }}</td>
-          <td>{{ item.lastName }}</td>
+          <td>{{ item.first_name }}</td>
+          <td>{{ item.last_name }}</td>
+          <td>{{ item.address }}</td>
           <td>{{ item.phone }}</td>
           <td>{{ item.username }}</td>
           <td>
@@ -54,11 +56,15 @@
             <form @submit.prevent="saveCustomer">
               <div class="mb-3">
                 <label class="form-label">ชื่อ</label>
-                <input v-model="editEmployee.firstName" type="text" class="form-control" required>
+                <input v-model="editEmployee.first_name" type="text" class="form-control" required>
               </div>
               <div class="mb-3">
                 <label class="form-label">นามสกุล</label>
-                <input v-model="editEmployee.lastName" type="text" class="form-control" required>
+                <input v-model="editEmployee.last_name" type="text" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">ที่อยู่</label>
+                <input v-model="editEmployee.address" type="text" class="form-control" required>
               </div>
               <div class="mb-3">
                 <label class="form-label">เบอร์โทร</label>
@@ -101,7 +107,7 @@ export default {
 
     const fetchEmployee = async () => {
       try {
-        const response = await fetch("http://localhost/project_week3/php_api/employee_crud.php");
+        const response = await fetch("http://localhost/final_68702042/php_api/employee_crud.php");
         const result = await response.json();
 
         if (result.success) {
@@ -144,7 +150,7 @@ export default {
 
     // ✅ ใช้ฟังก์ชันเดียวสำหรับทั้งเพิ่ม/แก้ไข
     const saveCustomer = async () => {
-      const url = "http://localhost/project_week3/php_api/employee_crud.php";
+      const url = "http://localhost/final_68702042/php_api/employee_crud.php";
       const method = isEditMode.value ? "PUT" : "POST";
 
       try {
@@ -172,7 +178,7 @@ export default {
     const deleteEmployee = async (id) => {
       if (!confirm("คุณต้องการลบข้อมูลนี้ใช่หรือไม่?")) return;
       try {
-        const response = await fetch("http://localhost/project_week3/php_api/employee_crud.php", {
+        const response = await fetch("http://localhost/final_68702042/php_api/employee_crud.php", {
           method: "DELETE",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ emp_id: id })

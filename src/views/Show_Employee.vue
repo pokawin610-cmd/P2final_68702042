@@ -1,6 +1,6 @@
 <template>
   <div class="container mt-4">
-    <h2 class="mb-3">รายการสินค้าครุภัณฑ์</h2>
+    <h2 class="mb-3">Employee LIST</h2>
 
     <div class="mb-3">
       <button class="btn btn-primary" @click="openAddModal">Add+</button>
@@ -9,36 +9,36 @@
     <table class="table table-bordered table-striped">
       <thead class="table-primary">
         <tr>
-          <th>รหัสข้อมูล</th>
-          <th>รหัสครุภัณฑ์</th>
-          <th>ชื่อครุภัณฑ์</th>
-          <th>วันที่ซื้อ</th>
-          <th>ราคาครุภัณฑ์</th>
           <th>รูปภาพ</th>
-          <th>วันที่และเวลา</th>
+          <th>รหัส</th>
+          <th>ชื่อ</th>
+          <th>นามสกุล</th>
+          <th>ที่อยู่</th>
+          <th>เบอร์โทร</th>
           <th>การจัดการ</th>
         </tr>
       </thead> 
       <tbody>
-        <tr v-for="asset in assets" :key="asset.asset_id">
-          <td>{{ asset.asset_id }}</td>
-          <td>{{ asset.asset_code }}</td>
-          <td>{{ asset.asset_name }}</td>
-          <td>{{ asset.purchase_date }}</td>
-          <td>{{ asset.price }}</td>
+        <tr v-for="employee in employees" :key="employee.emp_id">
+
           <td>
             <img
-              v-if="asset.image"
-              :src="'http://localhost/project_week3/php_api/uploads/' + asset.image"
+              v-if="employee.image"
+              :src="'http://localhost/final_68702042/php_api/uploads/' + employee.image"
               width="100"
             />
           </td>
-          <td>{{ asset.created_at }}</td>
+          <td>{{ employee.emp_id }}</td>
+          <td>{{ employee.first_name }}</td>
+          <td>{{ employee.last_name }}</td>
+          <td>{{ employee.address }}</td>
+          <td>{{ employee.phone }}</td>
+          
           <td>
-            <button class="btn btn-warning btn-sm me-2" @click="openEditModal(asset)">
+            <button class="btn btn-warning btn-sm me-2" @click="openEditModal(employee)">
               แก้ไข
             </button>
-            <button class="btn btn-danger btn-sm" @click="deleteProduct(asset.asset_id)">
+            <button class="btn btn-danger btn-sm" @click="deleteProduct(employee.emp_id)">
               ลบ
             </button>
           </td>
@@ -57,24 +57,26 @@
             <h5 class="modal-title">{{ isEditMode ? "แก้ไขสินค้า" : "เพิ่มสินค้าใหม่" }}</h5>
             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
           </div>
+          
           <div class="modal-body">
             <form @submit.prevent="saveProduct">
               <div class="mb-3">
-                <label class="form-label">รหัสครุภัณฑ์</label>
-                <input v-model="editForm.asset_code" type="text" class="form-control" required />
-              </div>
-              <div class="mb-3">
                 <label class="form-label">ชื่อสินค้า</label>
-                <input v-model="editForm.asset_name" type="text" class="form-control" required />
+                <input v-model="editForm.first_name" type="text" class="form-control" required />
               </div>
               <div class="mb-3">
-                <label class="form-label">วันที่ซื้อ</label>
-                <input v-model="editForm.purchase_date" type="date" class="form-control" required />
+                <label class="form-label">นามสกุล</label>
+                <textarea v-model="editForm.last_name" type="text" class="form-control" required />
               </div>
               <div class="mb-3">
-                <label class="form-label">ราคา</label>
-                <input v-model="editForm.price" type="number" step="0.01" class="form-control" required />
+                <label class="form-label">ที่อยู่</label>
+                <input v-model="editForm.address" type="text" class="form-control" required />
               </div>
+              <div class="mb-3">
+                <label class="form-label">เบอร์โทร</label>
+                <input v-model="editForm.phone" type="number" class="form-control" required />
+              </div>
+
               <div class="mb-3">
   <label class="form-label">รูปภาพ</label>
   <!-- ✅ required เฉพาะตอนเพิ่มสินค้า -->
@@ -89,7 +91,7 @@
   <div v-if="isEditMode && editForm.image">
     <p class="mt-2">รูปเดิม:</p>
     <img
-      :src="'http://localhost/project_week3/php_api/uploads/' + editForm.image"
+      :src="'http://localhost/final_68702042/php_api/uploads/' + editForm.image"
       width="100"
     />
   </div>
@@ -115,16 +117,16 @@ import { ref, onMounted } from "vue";
 export default {
   name: "ProductList",
   setup() {
-    const assets = ref([]);
+    const employees = ref([]);
     const loading = ref(true);
     const error = ref(null);
     const isEditMode = ref(false); // ✅ เช็คโหมด
     const editForm = ref({
-      asset_id: null,
-      asset_code: null,
-      asset_name: "",
-      purchase_date: "",
-      price: "",
+      emp_id: null,
+      first_name: "",
+      last_name: "",
+      address: "",
+      phone: "",
       image: ""
     });
     const newImageFile = ref(null);
@@ -133,9 +135,9 @@ export default {
     // โหลดข้อมูลสินค้า
     const fetchProducts = async () => {
       try {
-        const res = await fetch("http://localhost/project_week3/php_api/api_assets.php");
+        const res = await fetch("http://localhost/final_68702042/php_api/api_employee.php");
         const data = await res.json();
-        assets.value = data.success ? data.data : [];
+        employees.value = data.success ? data.data : [];
       } catch (err) {
         error.value = err.message;
       } finally {
@@ -147,12 +149,14 @@ export default {
 const openAddModal = () => {
   isEditMode.value = false;
   editForm.value = {
-    asset_id: null,
-    asset_code: null,
-    asset_name: "",
-    purchase_date: "",
-    price: "",
-    image: ""
+    emp_id: null,
+    first_name: "",
+    last_name: "",
+    address: "",
+    phone: "",
+    username: "",
+    image: "",
+    password: ""
   };
   newImageFile.value = null;
       
@@ -166,9 +170,9 @@ const openAddModal = () => {
  };
 
 // เปิด Modal สำหรับแก้ไขสินค้า
-    const openEditModal = (asset) => {
+    const openEditModal = (employee) => {
       isEditMode.value = true;
-      editForm.value = { ...asset };
+      editForm.value = { ...employee };
       newImageFile.value = null;
       const modalEl = document.getElementById("editModal");
       modalInstance = new window.bootstrap.Modal(modalEl);
@@ -183,15 +187,15 @@ const openAddModal = () => {
     const saveProduct = async () => {
       const formData = new FormData();
       formData.append("action", isEditMode.value ? "update" : "add");
-      if (isEditMode.value) formData.append("asset_id", editForm.value.asset_id);
-      formData.append("asset_code", editForm.value.asset_code);
-      formData.append("asset_name", editForm.value.asset_name);
-      formData.append("purchase_date", editForm.value.purchase_date);
-      formData.append("price", editForm.value.price);
+      if (isEditMode.value) formData.append("emp_id", editForm.value.emp_id);
+      formData.append("first_name", editForm.value.first_name);
+      formData.append("last_name", editForm.value.last_name);
+      formData.append("address", editForm.value.address);
+      formData.append("phone", editForm.value.phone);
       if (newImageFile.value) formData.append("image", newImageFile.value);
 
       try {
-        const res = await fetch("http://localhost/project_week3/php_api/api_assets.php", {
+        const res = await fetch("http://localhost/final_68702042/php_api/api_employee.php", {
           method: "POST",
           body: formData
         });
@@ -214,17 +218,17 @@ const openAddModal = () => {
 
       const formData = new FormData();
       formData.append("action", "delete");
-      formData.append("asset_id", id);
+      formData.append("emp_id", id);
 
       try {
-        const res = await fetch("http://localhost/project_week3/php_api/api_assets.php", {
+        const res = await fetch("http://localhost/final_68702042/php_api/api_employee.php", {
           method: "POST",
           body: formData
         });
         const result = await res.json();
         if (result.message) {
           alert(result.message);
-          assets.value = assets.value.filter((p) => p.asset_id !== id);
+          employees.value = employees.value.filter((p) => p.emp_id !== id);
         } else if (result.error) {
           alert(result.error);
         }
@@ -236,7 +240,7 @@ const openAddModal = () => {
     onMounted(fetchProducts);
 
     return {
-      assets,
+      employees,
       loading,
       error,
       editForm,
